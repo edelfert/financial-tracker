@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Financial Tracker</h1>
+            <p class="subtitle">Your personal finance dashboard</p>
+        </header>
+
+        <!-- Profile Section -->
+        <section class="card profile-section">
+            <h2>Profile</h2>
+            <div class="profile-inputs">
+                <div class="input-group">
+                    <label for="age">Your Age</label>
+                    <input type="number" id="age" min="18" max="100" placeholder="30">
+                </div>
+                <div class="input-group">
+                    <label for="retirement-age">Target Retirement Age</label>
+                    <input type="number" id="retirement-age" min="50" max="100" value="65">
+                </div>
+                <div class="input-group">
+                    <label for="monthly-income">Monthly Income (after tax)</label>
+                    <input type="number" id="monthly-income" min="0" placeholder="5000">
+                </div>
+                <div class="input-group">
+                    <label for="house-target">House Down Payment Target</label>
+                    <input type="number" id="house-target" min="0" placeholder="60000">
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section class="card dashboard">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Net Worth</span>
+                    <span class="stat-value" id="net-worth">$0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Monthly Expenses</span>
+                    <span class="stat-value" id="total-expenses">$0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Monthly Cash Flow</span>
+                    <span class="stat-value" id="cash-flow">$0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Savings Rate</span>
+                    <span class="stat-value" id="savings-rate">0%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals Progress -->
+        <section class="card goals-section">
+            <h2>Financial Goals</h2>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <h3>Emergency Fund (3 months)</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="emergency-3mo-progress"></div>
+                    </div>
+                    <p class="goal-status" id="emergency-3mo-status">$0 / $0</p>
+                </div>
+                <div class="goal-card">
+                    <h3>Emergency Fund (6 months)</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="emergency-6mo-progress"></div>
+                    </div>
+                    <p class="goal-status" id="emergency-6mo-status">$0 / $0</p>
+                </div>
+                <div class="goal-card">
+                    <h3>House Down Payment</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="house-progress"></div>
+                    </div>
+                    <p class="goal-status" id="house-status">$0 / $0</p>
+                </div>
+                <div class="goal-card">
+                    <h3>Retirement Readiness</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="retirement-progress"></div>
+                    </div>
+                    <p class="goal-status" id="retirement-status">On track analysis...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suggestions -->
+        <section class="card suggestions-section">
+            <h2>Smart Suggestions</h2>
+            <div id="suggestions-list" class="suggestions-list">
+                <p class="no-suggestions">Add your financial data to get personalized suggestions.</p>
+            </div>
+        </section>
+
+        <!-- Data Entry Sections -->
+        <div class="data-sections">
+            <!-- Assets -->
+            <section class="card data-section">
+                <div class="section-header">
+                    <h2>Assets</h2>
+                    <button class="btn-add" onclick="showAddModal('asset')">+ Add Asset</button>
+                </div>
+                <div id="assets-list" class="items-list">
+                    <p class="empty-state">No assets added yet</p>
+                </div>
+                <div class="section-total">
+                    Total: <span id="assets-total">$0</span>
+                </div>
+            </section>
+
+            <!-- Debts -->
+            <section class="card data-section">
+                <div class="section-header">
+                    <h2>Debts</h2>
+                    <button class="btn-add" onclick="showAddModal('debt')">+ Add Debt</button>
+                </div>
+                <div id="debts-list" class="items-list">
+                    <p class="empty-state">No debts added yet</p>
+                </div>
+                <div class="section-total">
+                    Total: <span id="debts-total">$0</span>
+                </div>
+            </section>
+
+            <!-- Investments -->
+            <section class="card data-section">
+                <div class="section-header">
+                    <h2>Investments</h2>
+                    <button class="btn-add" onclick="showAddModal('investment')">+ Add Investment</button>
+                </div>
+                <div id="investments-list" class="items-list">
+                    <p class="empty-state">No investments added yet</p>
+                </div>
+                <div class="section-total">
+                    Total: <span id="investments-total">$0</span>
+                </div>
+            </section>
+
+            <!-- Monthly Expenses -->
+            <section class="card data-section">
+                <div class="section-header">
+                    <h2>Monthly Expenses</h2>
+                    <button class="btn-add" onclick="showAddModal('expense')">+ Add Expense</button>
+                </div>
+                <div id="expenses-list" class="items-list">
+                    <p class="empty-state">No expenses added yet</p>
+                </div>
+                <div class="section-total">
+                    Total: <span id="expenses-total">$0</span>
+                </div>
+            </section>
+        </div>
+
+        <!-- Debt Payoff Strategy -->
+        <section class="card debt-strategy-section" id="debt-strategy-section" style="display: none;">
+            <h2>Debt Payoff Strategy</h2>
+            <div class="strategy-toggle">
+                <button class="strategy-btn active" id="avalanche-btn" onclick="setDebtStrategy('avalanche')">
+                    Avalanche (Highest Interest First)
+                </button>
+                <button class="strategy-btn" id="snowball-btn" onclick="setDebtStrategy('snowball')">
+                    Snowball (Smallest Balance First)
+                </button>
+            </div>
+            <div id="debt-payoff-order" class="debt-order-list"></div>
+        </section>
+    </div>
+
+    <!-- Add/Edit Modal -->
+    <div class="modal" id="add-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Item</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="add-form" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="item-type">
+                <input type="hidden" id="item-id">
+
+                <div class="form-group">
+                    <label for="item-name">Name</label>
+                    <input type="text" id="item-name" required>
+                </div>
+
+                <div class="form-group" id="category-group" style="display: none;">
+                    <label for="item-category">Category</label>
+                    <select id="item-category">
+                        <option value="emergency_savings">Emergency Savings</option>
+                        <option value="house_downpayment">House Down Payment</option>
+                        <option value="checking">Checking Account</option>
+                        <option value="savings">Regular Savings</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-amount">Amount ($)</label>
+                    <input type="number" id="item-amount" step="0.01" min="0" required>
+                </div>
+
+                <div class="form-group" id="interest-group" style="display: none;">
+                    <label for="item-interest">Interest Rate (%)</label>
+                    <input type="number" id="item-interest" step="0.01" min="0" max="100">
+                </div>
+
+                <div class="form-group" id="min-payment-group" style="display: none;">
+                    <label for="item-min-payment">Minimum Monthly Payment ($)</label>
+                    <input type="number" id="item-min-payment" step="0.01" min="0">
+                </div>
+
+                <div class="form-group" id="investment-type-group" style="display: none;">
+                    <label for="item-investment-type">Investment Type</label>
+                    <select id="item-investment-type">
+                        <option value="retirement_401k">401(k)</option>
+                        <option value="retirement_ira">IRA</option>
+                        <option value="retirement_roth">Roth IRA</option>
+                        <option value="brokerage">Brokerage Account</option>
+                        <option value="crypto">Cryptocurrency</option>
+                        <option value="real_estate">Real Estate</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="monthly-contribution-group" style="display: none;">
+                    <label for="item-monthly-contribution">Monthly Contribution ($)</label>
+                    <input type="number" id="item-monthly-contribution" step="0.01" min="0">
+                </div>
+
+                <div class="form-group" id="expense-category-group" style="display: none;">
+                    <label for="item-expense-category">Category</label>
+                    <select id="item-expense-category">
+                        <option value="housing">Housing (Rent/Mortgage)</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="food">Food & Groceries</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="insurance">Insurance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="subscriptions">Subscriptions</option>
+                        <option value="debt_payment">Debt Payment</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
